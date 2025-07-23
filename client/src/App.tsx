@@ -1,8 +1,11 @@
 import React from 'react'
+import Hero from '@/components/sections/Hero'
 
 const App = () => {
   return (
-    <div className="mainBackground ">App</div>
+    <div className="mainBackground ">
+      <Hero />
+    </div>
   )
 }
 
