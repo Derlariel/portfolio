@@ -1,10 +1,14 @@
 import React from 'react'
-import Hero from '@/components/sections/Hero'
-
+import Home from '@/page/Home'
+import Layout from './components/layout/Layout'
 const App = () => {
   return (
     <div className="mainBackground ">
-      <Hero />
+      <div>
+        <Home />
+        <Layout />
+      </div>
+      
     </div>
   )
 }
