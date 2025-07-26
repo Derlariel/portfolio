@@ -56,10 +56,12 @@ const PersonalInformation = () => {
   }
 
   return (
-    <section id='about' className='relative flex items-center justify-center min-h-screen text-white overflow-hidden bg-gray-950'>
+    <section id='about' className='relative flex items-center justify-center min-h-screen text-white 
+    overflow-hidden bg-gray-950'>
+      
       {/* Animated gradient background */}
       <motion.div 
-        className='absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900 to-violet-800'
+        className='absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900/20 to-violet-900'
         animate={{
           backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'],
         }}
