@@ -82,8 +82,8 @@ const Project = () => {
               showActions={true}
             />
             <Card
-             title="(Just Frontend)Solar-powered-fan"
-             description="An IoT project that combines hardware and software to control a DC fan powered by solar energy. Users can scan a QR code to control the fan via a web application with login authentication and real-time feedback." 
+             title="Solar-powered-fan"
+             description="(Just Frontend) An IoT project that combines hardware and software to control a DC fan powered by solar energy. Users can scan a QR code to control the fan via a web application with login authentication and real-time feedback." 
              image={SolarPoweredFan}
              technologies={["Vue.js" , "Golang" , "MySQL" , "C++" , "Arduino" , "MQTT" , "Docker"]}
              status="in-progress"
