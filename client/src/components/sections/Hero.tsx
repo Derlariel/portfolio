@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import TypeWriter from "@/utils/typeWriter";
 import { motion } from "framer-motion";
-import arrowDown from "@/assets/arrow-down.gif";
 
 const Hero = () => {
   const typeRef = useRef<HTMLDivElement>(null);
