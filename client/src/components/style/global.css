@@ -1,27 +1,40 @@
+/* Import Google Fonts for better compatibility */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Alternative: Custom font with fallbacks */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+  font-display: swap; /* Improves loading performance */
+}
+
+/* Reset and base styles */
 html, body {
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow-x: hidden; /* Prevent horizontal scroll */
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
   color: #fff;
+  line-height: 1.6; /* Better text readability */
 }
 
 .mainBackground {
-  height: 100vh;
+  min-height: 100vh;
   width: 100vw;
-  overflow: hidden;
   display: flex;
   justify-content: center;
   align-items: center;
   background: linear-gradient(-45deg, #000000, #380a58, #090942, #000000);
   background-size: 400% 400%;
   animation: gradientBG 15s ease infinite;
-  -webkit-animation: gradientBG 15s ease infinite;
+  position: relative; /* For proper layering */
 }
 
+/* Improved animation with better browser support */
 @keyframes gradientBG {
   0% {
     background-position: 0% 50%;
@@ -33,7 +46,41 @@ body {
     background-position: 0% 50%;
   }
 }
-@font-face {
-  font-family: 'Poppins';
-  src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+
+/* Webkit prefix for older browsers */
+@-webkit-keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Additional responsive improvements */
+@media (max-width: 768px) {
+  .mainBackground {
+    padding: 1rem; /* Add padding on mobile */
+  }
+}
+
+/* Performance optimization for animations */
+.mainBackground {
+  transform: translateZ(0); /* Enable hardware acceleration */
+  backface-visibility: hidden;
+}
+
+/* Fallback for browsers that don't support vw/vh */
+@supports not (height: 100vh) {
+  .mainBackground {
+    height: 100%;
+  }
+}
+
+/* Preload critical animations */
+.mainBackground {
+  will-change: background-position;
 }

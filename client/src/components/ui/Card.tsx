@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
-import Skills from '../sections/Skills'
+
 
 const Card = ({ 
   title = "Project Title",
@@ -286,7 +286,7 @@ const Card = ({
                 repeatType: "reverse"
               }}
               style={{
-                backgroundSize: '200% 200%',
+                backgroundSize: '100% 100%',
               }}
             />
           </div>
