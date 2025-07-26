@@ -96,7 +96,7 @@ const Hero = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 }}
           >
-            Welcome to my portfolio
+            Welcome to my website
           </motion.h3>
 
           {/* Typewriter text with glow effect */}
