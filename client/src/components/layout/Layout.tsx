@@ -1,15 +1,16 @@
 import React from 'react'
-import Header from './Header'
+
 import About from '@/page/About'
-import Project from '../sections/Project'
-import Skills from '../sections/Skills'
+import Project from '@/page/Project'
+import Skill from '@/page/Skill'
+import Contact from '@/page/Contact'
 const Layout = () => {
   return (
     <div>
-      <Header />
       <About />
       <Project />
-      <Skills />
+      <Skill />
+      <Contact />
     </div>
   )
 }

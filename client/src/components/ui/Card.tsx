@@ -9,19 +9,19 @@ const Card = ({
   technologies = ["React", "JavaScript", "CSS"],
   githubUrl = "#",
   liveUrl = "#",
-  status = "completed", // completed, in-progress, coming-soon
+  status = "completed", 
   featured = false,
   skillLevel = "intermediate" ,// beginner, intermediate, advanced,
   type = "project",
-  showActions = true, // show GitHub/Live buttons
-  enableHover = true, // enable hover effects
+  showActions = true, 
+  enableHover = true,
 }) => {
   const [isHovered, setIsHovered] = useState(false)
   const [imageLoaded, setImageLoaded] = useState(false)
   const prefersReducedMotion = useReducedMotion()
 
   const handleMouseEnter = useCallback(() => setIsHovered(true), [])
-  const handleMouseLeave = useCallback(() => enableHover && setIsHovered(true), [enableHover])
+  const handleMouseLeave = useCallback(() => enableHover && setIsHovered(false), [enableHover])
   const handleImageLoad = useCallback(() => setImageLoaded(true), [])
 
   const cardVariants = {

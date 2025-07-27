@@ -1,59 +1,9 @@
 import React from 'react'
 import { motion } from 'framer-motion'
 import kongphobImage from '@/assets/kongphob.png'
-
+import { containerVariants , itemVariants , imageVariants , blobVariants } from '@/utils/animationVariants'
 const PersonalInformation = () => {
-  // Animation variants
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
-    }
-  }
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        damping: 12,
-        stiffness: 100
-      }
-    }
-  }
-
-  const imageVariants = {
-    hidden: { scale: 0.8, opacity: 0 },
-    visible: {
-      scale: 1,
-      opacity: 1,
-      transition: {
-        type: "spring",
-        damping: 20,
-        stiffness: 100
-      }
-    }
-  }
-
-  const blobVariants = {
-    animate: {
-      scale: [1, 1.2, 1],
-      x: [0, 30, 0],
-      y: [0, -20, 0],
-      transition: {
-        duration: 8,
-        repeat: Infinity,
-        repeatType: "reverse",
-        ease: "easeInOut"
-      }
-    }
-  }
 
   return (
     <section id='about' className='relative flex items-center justify-center min-h-screen text-white 

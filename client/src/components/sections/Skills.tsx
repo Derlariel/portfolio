@@ -1,19 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { floatingAnimation } from "@/utils/FloatInformationVariants";
+import { floatingAnimation } from "@/utils/animationVariants";
+import { skills } from "@/data/information";
 import Card from "../ui/Card";
-import HTML from "@/assets/Language/html.png"
-import CSS from "@/assets/Language/css.png"
-import TailWind from "@/assets/Language/tailwind.png"
-import JavaScript from "@/assets/Language/javascript.png"
-import TypeScript from "@/assets/Language/typescript.png"
-import Java from "@/assets/Language/java.png"
-import ReactImage from "@/assets/Language/react.png"
-import Vue from "@/assets/Language/vue.png"
-import Golang from "@/assets/Language/golang.png"
-import SpringBoot from "@/assets/Language/spring-boot.png";
-import MySQL from "@/assets/Language/mysql.png";
-import Next from "@/assets/Language/next-js.png";
 const Skills = () => {
   return (
     <section id="skills">
@@ -75,119 +64,12 @@ const Skills = () => {
           <h1 className="text-5xl font-bold mb-4">Skills</h1>
           <p className="text-lg mb-8">Explore my skills and expertise</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 justify-center mx-auto">
-            <Card
-              type="skill"
-              title="HTML"
-              description="Markup language for creating web pages"
-              image={HTML}
-              skillLevel="advanced"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="CSS3"
-              description="Style sheet language for describing the presentation of a document written in HTML"
-              image={CSS}
-              skillLevel="advanced"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Tailwind CSS"
-              description="Utility-first CSS framework for rapid UI development"
-              image={TailWind}
-              skillLevel="advanced"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="JavaScript"
-              description="Programming language for web development"
-              image={JavaScript}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Typescript"
-              description="Superset of JavaScript with static typing"
-              image={TypeScript}
-              skillLevel="beginner"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Java"
-              description="Object-oriented programming language"
-              image={Java}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Golang"
-              description="Statically typed, compiled programming language designed for simplicity and efficiency"
-              image={Golang}
-              skillLevel="beginner"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Spring Boot"
-              description="Framework for building Java-based applications"
-              image={SpringBoot}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="React"
-              description="Frontend library for building user interfaces"
-              image={ReactImage}
-              technologies={["Hooks", "Context", "Router"]}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Next"
-              description="Frontend  framework for building user interfaces"
-              image={Next}
-              technologies={["Next.js", "React", "Node.js"]}
-              skillLevel="beginner"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="Vue"
-              description="Frontend library for building user interfaces"
-              image={Vue}
-              technologies={["Vue Router", "Vuex", "Composition API"]}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            <Card
-              type="skill"
-              title="MySQL"
-              description="Relational database management system"
-              image={MySQL}
-              technologies={["SQL", "Database Design", "Data Modeling"]}
-              skillLevel="intermediate"
-              enableHover={false}
-              showActions={false}
-            />
-            
+
+            {skills.map((skill) => (
+              <Card 
+              key={skill.id} 
+              {...skill} />
+            ))}
           </div>
         </div>
 

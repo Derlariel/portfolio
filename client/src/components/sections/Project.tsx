@@ -1,10 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { floatingAnimation } from '@/utils/FloatInformationVariants'
+import { floatingAnimation } from "@/utils/animationVariants";
+import { projects } from "@/data/information";
 import Card from "../ui/Card";
-import Dumbledoor from "@/assets/Projects/DUMBLE_DOOR.png"
-import SolarPoweredFan from "@/assets/Projects/Solar-powered-fan.png";
-import MODSHOP from "@/assets/Projects/MODSHOP.png";
 const Project = () => {
   // Animation variants
 
@@ -69,40 +67,19 @@ const Project = () => {
           <p className="text-lg mb-8">Explore my work and contributions</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 justify-center mx-auto">
             {/* Example project cards */}
-            <Card
-              title="Dumbledoor"
-              description="(Just Frontend) innovative project born from the IOT Hackathon, aimed at integrating a web application with real-world hardware to solve everyday problems through technology"
-              image={Dumbledoor}
-              technologies={["React.tsx" , "Golang" , "MySQL" , "C++" , "Arduino" , "MQTT" , "Docker"]}
-              githubUrl="https://github.com/Furturia/hackathoniot.git"
-              liveUrl="https://dumbledoor-ivory.vercel.app/"
-              status="completed"
-              featured={true}
-              enableHover={true}
-              showActions={true}
-            />
-            <Card
-             title="Solar-powered-fan"
-             description="(Just Frontend) An IoT project that combines hardware and software to control a DC fan powered by solar energy. Users can scan a QR code to control the fan via a web application with login authentication and real-time feedback." 
-             image={SolarPoweredFan}
-             technologies={["Vue.js" , "Golang" , "MySQL" , "C++" , "Arduino" , "MQTT" , "Docker"]}
-             status="in-progress"
-             featured={true}
-              enableHover={true}
-              showActions={true}
-             />
+            {projects.map((project) => (
               <Card
-             title="MODSHOP"
-             description="MODSHOP is a simulated e-commerce platform developed by a team of 3 students. Every member was required to work across all areas: Frontend, Backend, and Infrastructure. The development process was divided into 5 Sprints, and at the end of each sprint, we conducted a User Acceptance Test (UAT) with our advisor." 
-             image={MODSHOP}
-             technologies={["Vue.js" , "Java SpringBoot" , "MySQL" , "Docker" , "Jira" , "GitHub Actions"]}
-             liveUrl="http://intproj24.sit.kmutt.ac.th/kk1/"
-             status="in-progress"
-             featured={true}
-              enableHover={true}
-              showActions={true}
-             />
-             
+                key={project.id}
+                title={project.title}
+                description={project.description}
+                image={project.image}
+                technologies={project.technologies}
+                githubUrl={project.githubUrl}
+                liveUrl={project.liveUrl}
+                status={project.status}
+                featured={project.featured}
+              />
+            ))}
           </div>
         </div>
 
