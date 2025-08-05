@@ -52,7 +52,7 @@ export const projects = [
       "MQTT",
       "Docker",
     ],
-    status: "success",
+    status: "completed",
     liveUrl : "https://solar-powered-fan.sit.kmutt.ac.th/",
     featured: true,
     enableHover: true,
