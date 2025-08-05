@@ -159,6 +159,7 @@ const PersonalInformation = () => {
             variants={itemVariants}
           >
             <motion.button 
+            id='projects'
               className='px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg shadow-lg'
               whileHover={{ 
                 scale: 1.05,
@@ -185,7 +186,7 @@ const PersonalInformation = () => {
                 whileHover={{ x: 0 }}
                 transition={{ type: "tween", duration: 0.3 }}
               />
-              <span className='relative z-10 group-hover:text-white transition-colors duration-300'>
+              <span id='contact' className='relative z-10 group-hover:text-white transition-colors duration-300'>
                 Contact Me
               </span>
             </motion.button>

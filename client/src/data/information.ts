@@ -41,7 +41,7 @@ export const projects = [
     id: 2,
     title: "Solar-powered-fan",
     description:
-      "(Just Frontend) An IoT project that combines hardware and software to control a DC fan powered by solar energy. Users can scan a QR code to control the fan via a web application with login authentication and real-time feedback.",
+      "An IoT project that combines hardware and software to control a DC fan powered by solar energy. Users can scan a QR code to control the fan via a web application with login authentication and real-time feedback.",
     image: SolarPoweredFan,
     technologies: [
       "Vue.js",
@@ -52,7 +52,8 @@ export const projects = [
       "MQTT",
       "Docker",
     ],
-    status: "in-progress",
+    status: "success",
+    liveUrl : "https://solar-powered-fan.sit.kmutt.ac.th/",
     featured: true,
     enableHover: true,
     showActions: true,
