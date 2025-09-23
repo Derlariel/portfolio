@@ -1,14 +1,11 @@
-/* Import Google Fonts for better compatibility */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* Alternative: Custom font with fallbacks */
 @font-face {
   font-family: 'Poppins';
   src: url('/fonts/Poppins-Regular.ttf') format('truetype');
-  font-display: swap; /* Improves loading performance */
+  font-display: swap; 
 }
 
-/* Reset and base styles */
 html, body {
   height: 100%;
   margin: 0;
@@ -47,7 +44,6 @@ body {
   }
 }
 
-/* Webkit prefix for older browsers */
 @-webkit-keyframes gradientBG {
   0% {
     background-position: 0% 50%;
@@ -62,11 +58,10 @@ body {
 
 
 .mainBackground {
-  transform: translateZ(0); /* Enable hardware acceleration */
+  transform: translateZ(0); 
   backface-visibility: hidden;
 }
 
-/* Fallback for browsers that don't support vw/vh */
 @supports not (height: 100vh) {
   .mainBackground {
     height: 100%;

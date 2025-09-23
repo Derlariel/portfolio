@@ -6,7 +6,6 @@ const Header = () => {
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Handle scroll effect
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -33,16 +32,15 @@ const Header = () => {
     <motion.header
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
         isScrolled 
-          ? 'bg-gray-900/95 backdrop-blur-lg shadow-lg shadow-purple-500/10' 
+          ? 'bg-gray-900/95 backdrop-blur-md shadow-lg shadow-purple-500/10' 
           : 'bg-transparent'
       }`}
-      initial={{ y: -100 }}
+      initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.4 }}
     >
       <nav className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex justify-between items-center">
-          {/* Logo */}
           <motion.div
             className="text-2xl font-bold text-white"
             whileHover={{ scale: 1.05 }}
@@ -53,14 +51,13 @@ const Header = () => {
             </span>
           </motion.div>
 
-          {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
             {navItems.map((item, index) => (
               <motion.li
                 key={item.name}
-                initial={{ opacity: 0, y: -20 }}
+                initial={{ opacity: 0, y: -15 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ delay: index * 0.08 }}
                 onMouseEnter={() => setHoveredItem(item.name)}
                 onMouseLeave={() => setHoveredItem(null)}
                 className="relative"
@@ -73,50 +70,45 @@ const Header = () => {
                 >
                   {item.name}
                 </motion.button>
-                
-                {/* Hover indicator */}
-                <AnimatePresence>
-                  {hoveredItem === item.name && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      exit={{ scaleX: 0 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                  )}
-                </AnimatePresence>
 
-                {/* Glow effect on hover */}
                 <AnimatePresence>
                   {hoveredItem === item.name && (
                     <motion.div
-                      className="absolute inset-0 -z-10 bg-purple-400 blur-xl opacity-20"
+                      className="absolute bottom-0 left-0 right-0 flex flex-col items-center"
                       initial={{ opacity: 0 }}
-                      animate={{ opacity: 0.2 }}
+                      animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                    />
+                      transition={{ duration: 0.2 }}
+                    >
+                      <motion.div
+                        className="h-0.5 w-full bg-gradient-to-r from-purple-400 to-pink-400"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        exit={{ scaleX: 0 }}
+                        transition={{ duration: 0.25 }}
+                        style={{ transformOrigin: 'left' }}
+                      />
+                    </motion.div>
                   )}
                 </AnimatePresence>
               </motion.li>
             ))}
           </ul>
 
-          {/* CTA Button */}
           <motion.button
             className="hidden md:block px-6 py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-full relative overflow-hidden group"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.5 }}
+            transition={{ delay: 0.4 }}
           >
             <span className="relative z-10">Get In Touch</span>
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-pink-500 to-purple-500"
               initial={{ x: '100%' }}
               whileHover={{ x: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
             />
           </motion.button>
 
@@ -131,17 +123,17 @@ const Header = () => {
               <motion.span
                 className="w-full h-0.5 bg-white block"
                 animate={isMobileMenuOpen ? { rotate: 45, y: 9 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               />
               <motion.span
                 className="w-full h-0.5 bg-white block"
                 animate={isMobileMenuOpen ? { opacity: 0 } : { opacity: 1 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               />
               <motion.span
                 className="w-full h-0.5 bg-white block"
                 animate={isMobileMenuOpen ? { rotate: -45, y: -9 } : { rotate: 0, y: 0 }}
-                transition={{ duration: 0.3 }}
+                transition={{ duration: 0.25 }}
               />
             </div>
           </motion.button>
@@ -151,19 +143,19 @@ const Header = () => {
         <AnimatePresence>
           {isMobileMenuOpen && (
             <motion.div
-              className="md:hidden absolute top-full left-0 right-0 bg-gray-900/95 backdrop-blur-lg shadow-lg"
-              initial={{ opacity: 0, y: -20 }}
+              className="md:hidden absolute top-full left-0 right-0 bg-gray-900/95 backdrop-blur-md shadow-lg"
+              initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.25 }}
             >
               <ul className="py-4">
                 {navItems.map((item, index) => (
                   <motion.li
                     key={item.name}
-                    initial={{ opacity: 0, x: -20 }}
+                    initial={{ opacity: 0, x: -15 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08 }}
                   >
                     <button
                       onClick={() => handleNavClick(item.href)}
@@ -173,30 +165,23 @@ const Header = () => {
                     </button>
                   </motion.li>
                 ))}
-                <motion.li
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navItems.length * 0.1 }}
-                  className="px-6 py-3"
-                >
+                <li className="px-6 py-3">
                   <button className="w-full py-2 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-full">
                     Get In Touch
                   </button>
-                </motion.li>
+                </li>
               </ul>
             </motion.div>
           )}
         </AnimatePresence>
       </nav>
 
-      {/* Progress bar */}
       <motion.div
         className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-purple-400 to-pink-400"
-        style={{
-          scaleX: isScrolled ? 1 : 0,
-          transformOrigin: 'left',
-        }}
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: isScrolled ? 1 : 0 }}
         transition={{ duration: 0.3 }}
+        style={{ transformOrigin: 'left' }}
       />
     </motion.header>
   );

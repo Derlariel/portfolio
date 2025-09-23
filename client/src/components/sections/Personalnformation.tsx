@@ -2,44 +2,31 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import kongphobImage from '@/assets/kongphob.png'
 import { containerVariants , itemVariants , imageVariants , blobVariants } from '@/utils/animationVariants'
+
 const PersonalInformation = () => {
-
-
   return (
-    <section id='about' className='relative flex items-center justify-center min-h-screen text-white 
-    overflow-hidden bg-gray-950'>
-      
-      {/* Animated gradient background */}
-      <motion.div 
-        className='absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900/20 to-violet-900'
-        animate={{
-          backgroundPosition: ['0% 0%', '100% 100%', '0% 0%'],
-        }}
-        transition={{
-          duration: 20,
-          repeat: Infinity,
-          repeatType: "reverse"
-        }}
-        style={{
-          backgroundSize: '200% 200%',
-        }}
-      />
-      
-      {/* Animated background blobs */}
+    <section 
+      id='about' 
+      className='relative flex items-center justify-center min-h-screen text-white overflow-hidden bg-gray-950'
+    >
+      {/* Fixed gradient background (ไม่ animate เพื่อประหยัดแรง) */}
+      <div className='absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900/20 to-violet-900' />
+
+      {/* Blobs - ลด blur-3xl → blur-xl */}
       <div className='absolute inset-0'>
         <motion.div 
-          className='absolute top-20 left-10 w-72 h-72 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-30'
+          className='absolute top-20 left-10 w-72 h-72 bg-purple-600 rounded-full mix-blend-screen filter blur-xl opacity-30'
           variants={blobVariants}
           animate="animate"
         />
         <motion.div 
-          className='absolute top-40 right-10 w-72 h-72 bg-pink-600 rounded-full mix-blend-screen filter blur-3xl opacity-30'
+          className='absolute top-40 right-10 w-72 h-72 bg-pink-600 rounded-full mix-blend-screen filter blur-xl opacity-30'
           variants={blobVariants}
           animate="animate"
           transition={{ delay: 2 }}
         />
         <motion.div 
-          className='absolute -bottom-8 left-20 w-72 h-72 bg-blue-600 rounded-full mix-blend-screen filter blur-3xl opacity-30'
+          className='absolute -bottom-8 left-20 w-72 h-72 bg-blue-600 rounded-full mix-blend-screen filter blur-xl opacity-30'
           variants={blobVariants}
           animate="animate"
           transition={{ delay: 4 }}
@@ -52,21 +39,21 @@ const PersonalInformation = () => {
         initial="hidden"
         animate="visible"
       >
-        {/* Image container with effects */}
+        {/* Image container */}
         <motion.div 
           className='relative group flex-shrink-0'
           variants={imageVariants}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
         >
-          {/* Animated gradient border */}
+          {/* Gradient border (animate ช้าๆ) */}
           <motion.div 
-            className='absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-2xl opacity-75 blur-sm group-hover:opacity-100'
+            className='absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 rounded-2xl opacity-60 blur-sm group-hover:opacity-100'
             animate={{
               backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
             }}
             transition={{
-              duration: 5,
+              duration: 8,
               repeat: Infinity,
               repeatType: "reverse"
             }}
@@ -78,24 +65,18 @@ const PersonalInformation = () => {
             <motion.img 
               src={kongphobImage} 
               alt="Kongphob Kongsan" 
-              className='w-72 h-92 lg:w-96 lg:h-96 xl:w-[30rem] xl:h-[40rem] object-cover rounded-2xl shadow-2xl'
-              whileHover={{ 
-                filter: "brightness(1.1)",
-                transition: { duration: 0.3 }
-              }}
+              className='w-72 lg:w-96 xl:w-[30rem] object-cover rounded-2xl shadow-2xl'
+              whileHover={{ filter: "brightness(1.1)" }}
+              transition={{ duration: 0.3 }}
             />
-            {/* Floating particles around image */}
-            {[...Array(3)].map((_, i) => (
+            {/* Floating particles (ลดเหลือ 2) */}
+            {[...Array(2)].map((_, i) => (
               <motion.div
                 key={i}
                 className='absolute w-2 h-2 bg-purple-400 rounded-full'
-                style={{
-                  top: `${20 + i * 30}%`,
-                  left: '-10px',
-                }}
+                style={{ top: `${30 + i * 40}%`, left: '-12px' }}
                 animate={{
-                  y: [-20, 20, -20],
-                  x: [-10, 10, -10],
+                  y: [-15, 15, -15],
                   opacity: [0.5, 1, 0.5],
                 }}
                 transition={{
@@ -113,9 +94,9 @@ const PersonalInformation = () => {
           <motion.div className='space-y-2' variants={itemVariants}>
             <motion.p 
               className='text-purple-300 text-sm font-semibold tracking-wider uppercase'
-              initial={{ opacity: 0, x: -20 }}
+              initial={{ opacity: 0, x: -15 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 }}
+              transition={{ delay: 0.4 }}
             >
               Web Developer
             </motion.p>
@@ -123,26 +104,12 @@ const PersonalInformation = () => {
               className='text-4xl lg:text-6xl font-bold'
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7 }}
+              transition={{ delay: 0.6 }}
             >
               Hi, I'm{' '}
-              <motion.span
-                className='bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400'
-                animate={{
-                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  repeatType: "reverse"
-                }}
-                style={{
-                  backgroundSize: '200% 200%',
-                  display: 'inline-block'
-                }}
-              >
+              <span className='bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 animate-gradient-x'>
                 Kongphob Kongsan
-              </motion.span>
+              </span>
             </motion.h2>
           </motion.div>
           
@@ -150,7 +117,7 @@ const PersonalInformation = () => {
             className='mt-6 text-lg lg:text-xl text-gray-200 leading-relaxed'
             variants={itemVariants}
           >
-            I have a strong interest in web development, and I'm currently focusing on gaining experience in frontend development. This website serves as a personal portfolio where I showcase information about myself, including my education, work experience, and skills — both those I've already acquired and those I'm currently learning.
+            I have a strong interest in web development, and I'm currently focusing on gaining experience in frontend development. This website serves as a personal portfolio where I showcase information about myself, including my education, work experience, and skills.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -159,16 +126,10 @@ const PersonalInformation = () => {
             variants={itemVariants}
           >
             <motion.button 
-            id='projects'
+              id='projects'
               className='px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold rounded-lg shadow-lg'
-              whileHover={{ 
-                scale: 1.05,
-                boxShadow: "0px 0px 30px rgba(147, 51, 234, 0.5)"
-              }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1 }}
             >
               View My Work
             </motion.button>
@@ -176,54 +137,33 @@ const PersonalInformation = () => {
               className='px-6 py-3 border-2 border-purple-400 text-purple-300 font-semibold rounded-lg relative overflow-hidden group'
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.2 }}
             >
-              <motion.span 
-                className='absolute inset-0 bg-purple-400'
-                initial={{ x: '-100%' }}
-                whileHover={{ x: 0 }}
-                transition={{ type: "tween", duration: 0.3 }}
-              />
+              <span className='absolute inset-0 bg-purple-400 -translate-x-full group-hover:translate-x-0 transition-transform duration-300' />
               <span id='contact' className='relative z-10 group-hover:text-white transition-colors duration-300'>
                 Contact Me
               </span>
             </motion.button>
           </motion.div>
 
-          {/* Animated typing indicator */}
-          <motion.div 
-            className='flex gap-1 mt-6'
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-          >
+          {/* Typing indicator → CSS keyframes เบากว่า */}
+          <div className='flex gap-1 mt-6'>
             {[...Array(3)].map((_, i) => (
-              <motion.div
+              <div
                 key={i}
-                className='w-2 h-2 bg-purple-400 rounded-full'
-                animate={{
-                  y: [0, -10, 0],
-                  opacity: [0.5, 1, 0.5],
-                }}
-                transition={{
-                  duration: 1,
-                  repeat: Infinity,
-                  delay: i * 0.2,
-                }}
+                className="w-2 h-2 bg-purple-400 rounded-full animate-bounce"
+                style={{ animationDelay: `${i * 0.2}s` }}
               />
             ))}
-          </motion.div>
+          </div>
         </div>
       </motion.div>
 
-      {/* Decorative elements */}
+      {/* Decorative line */}
       <motion.div
         className='absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent'
         initial={{ scaleX: 0 }}
         animate={{ scaleX: 1 }}
-        transition={{ duration: 2, delay: 1 }}
+        transition={{ duration: 1.5, delay: 0.8 }}
       />
     </section>
   )

@@ -103,7 +103,6 @@ const Contact = () => {
     <section id='contact' className='relative flex items-center justify-center min-h-screen text-white 
     overflow-hidden bg-gray-950 p-12'>
       
-      {/* Animated gradient background */}
       <motion.div 
         className='absolute inset-0 bg-gradient-to-br from-gray-900 via-purple-900/20 to-violet-900'
         animate={{
@@ -119,7 +118,6 @@ const Contact = () => {
         }}
       />
       
-      {/* Animated background blobs */}
       <div className='absolute inset-0'>
         <motion.div 
           className='absolute top-20 left-10 w-72 h-72 bg-purple-600 rounded-full mix-blend-screen filter blur-3xl opacity-30'
@@ -140,7 +138,6 @@ const Contact = () => {
         />
       </div>
 
-      {/* Main Content */}
       <motion.div 
         className='relative z-10 max-w-4xl mx-auto p-8'
         variants={containerVariants}
@@ -148,7 +145,6 @@ const Contact = () => {
         whileInView="visible"
         viewport={{ once: true }}
       >
-        {/* Header */}
         <motion.div className='text-center mb-12' variants={itemVariants}>
           <motion.h2 
             className='text-4xl lg:text-6xl font-bold mb-4'
@@ -236,7 +232,6 @@ const Contact = () => {
                 <div className='space-y-2'>
                   <p className='text-gray-200 font-medium break-all'>{item.value}</p>
                   
-                  {/* Action button */}
                   {item.link && (
                     <motion.a
                       href={item.link}
@@ -253,7 +248,6 @@ const Contact = () => {
                   )}
                 </div>
 
-                {/* Copied notification */}
                 {copiedField === item.id && (
                   <motion.div
                     className='absolute -top-4 -right-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full'
@@ -269,7 +263,6 @@ const Contact = () => {
           ))}
         </motion.div>
 
-        {/* Call to Action */}
         <motion.div 
           className='text-center'
           variants={itemVariants}

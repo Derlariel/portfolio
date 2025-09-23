@@ -13,6 +13,7 @@ import Next from "@/assets/Language/next-js.png";
 import Dumbledoor from "@/assets/Projects/DUMBLE_DOOR.png";
 import SolarPoweredFan from "@/assets/Projects/Solar-powered-fan.png";
 import MODSHOP from "@/assets/Projects/MODSHOP.png";
+import PetchaCamp from "@/assets/Projects/Petcha-camp.png";
 
 export const projects = [
   {
@@ -79,6 +80,26 @@ export const projects = [
     enableHover: true,
     showActions: true,
   },
+  {
+    id: 4,
+    title: "Petcha-camp-scholarship",
+    description: "A full-stack web application for managing registration and activities of Petcha Camp, a scholarship event organized by KMUTT.",
+    image:PetchaCamp,
+    technologies: [
+      "React.tsx",
+      "Node.js",
+      "Googleapis",
+      "Docker",
+      "Nginx"
+    ],
+  githubUrl: "https://github.com/Derlariel/Petcha-camp-scholarship.git",
+  liveUrl: false,
+  status:"completed",
+  featured: false,
+  enableHover: true,
+  showActions: true,
+  }
+ 
 ];
 
 
