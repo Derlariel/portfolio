@@ -249,7 +249,7 @@
   .album-slide p { padding-top: .52rem; color: #d0dfca; font-size: .85rem; line-height: 1.4; }
   .album-controls { font: .82rem / 1.4 var(--mono); }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
   .skill-group { padding: var(--panel); }
   .skill-group h3 { margin-bottom: .72rem; font-size: 1.02rem; letter-spacing: -.02em; }
 
@@ -266,6 +266,7 @@
   @media (max-width: 920px) {
     .header-inner { column-gap: .55rem; }
     .main-nav a { padding-inline: .52rem; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stack-view::before { inset-inline: .8rem; }
     .stack-caption, .stack-controls { left: .8rem; right: .8rem; }
   }
@@ -286,13 +287,13 @@
     .profile-strip { grid-template-columns: 1fr auto; gap: .5rem .75rem; }
     .profile-strip > p { grid-row: 2; grid-column: 1 / -1; }
     .section-intro { align-items: flex-start; flex-direction: column; }
-    .experience-cards, .experience-list, .skills-grid, .academy-grid { grid-template-columns: 1fr; }
+    .experience-cards, .experience-list, .academy-grid { grid-template-columns: 1fr; }
     .experience-list li + li { border-left: 0; border-top: 1px solid var(--line); }
     .contact { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 640px) {
-    .projects-grid, .album-grid { grid-template-columns: 1fr; }
+    .projects-grid, .album-grid, .skills-grid { grid-template-columns: 1fr; }
     .album-grid-wide .album-image { aspect-ratio: 1.85; }
     .experience-head { flex-direction: column; }
   }

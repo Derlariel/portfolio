@@ -89,7 +89,8 @@ export const projects: Project[] = [
 
 export const skills = [
   { title: "Frontend", items: ["Next.js", "React", "Vue.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"] },
-  { title: "Backend", items: ["Java", "Spring Boot", "Go", "Node.js", "MySQL"] },
+  { title: "Backend", items: ["Java", "Spring Boot", "Go (Golang)", "PHP", "Lumen", "Node.js", "MySQL"] },
+  { title: "AI & LLMs", items: ["LLM Integration", "Ollama", "Qwen2.5", "AI-Assisted Incident Analysis"] },
   { title: "Infrastructure", items: ["Docker", "Nginx", "GitHub Actions", "MQTT"] },
 ];
 
