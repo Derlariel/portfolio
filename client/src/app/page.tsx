@@ -1,19 +1,19 @@
 import Image from "next/image";
 import portrait from "@/assets/kongphob.png";
+import { ActivityAlbumCard } from "@/components/activity-album";
 import { CopyEmail } from "@/components/copy-email";
+import { PortfolioNavigation } from "@/components/portfolio-navigation";
 import { StackView } from "@/components/stack-view";
+import { activityGroups } from "@/data/activities";
+import { academy, experience } from "@/data/background";
 import { contact, projects, skills } from "@/data/information";
-
-const navigation = [
-  { name: "Work", href: "#projects" },
-  { name: "About", href: "#about" },
-  { name: "Stack", href: "#skills" },
-];
-
-const featuredTools = ["Next.js", "React", "TypeScript", "Vue.js", "Spring Boot", "Docker"];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "↓"}</span>;
+}
+
+function SectionHeading({ id, children }: { id: string; children: string }) {
+  return <h2 className="section-heading" id={id}>{children}<span aria-hidden="true">.</span></h2>;
 }
 
 export default function Home() {
@@ -22,13 +22,11 @@ export default function Home() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header" id="top">
         <div className="site-width header-inner">
-          <a className="brand" href="#top" aria-label="Kongphob Kongsan, home">
+          <a className="brand" href="#home" aria-label="Kongphob Kongsan, home">
             <span className="brand-mark" aria-hidden="true">K<span>.</span></span>
-            <span className="brand-name">Kongphob<span> Kongsan</span></span>
+            <span>{contact.name}</span>
           </a>
-          <nav aria-label="Main navigation">
-            {navigation.map(({ name, href }) => <a key={href} href={href}>{name}</a>)}
-          </nav>
+          <PortfolioNavigation />
           <a className="header-contact" href="#contact">Get in touch <Arrow diagonal /></a>
         </div>
       </header>
@@ -43,20 +41,40 @@ export default function Home() {
               <a className="button button-dark" href="#projects">Explore my work <Arrow /></a>
               <a className="text-link" href={contact.github}>GitHub <Arrow diagonal /></a>
             </div>
-            <p className="type-label hero-location">Bangkok, Thailand</p>
           </div>
           <StackView />
         </section>
 
-        <div className="tools-bar">
-          <div className="type-label tools-label">In my toolkit</div>
-          <ul>{featuredTools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-        </div>
+        <section className="profile-strip" id="about" aria-label="About Kongphob">
+          <div className="profile-person">
+            <Image src={portrait} alt="" width={80} height={80} sizes="80px" />
+            <div><strong>{contact.name}</strong><span>Bangkok, Thailand</span></div>
+          </div>
+          <p>Information Technology student at KMUTT, focusing on application development and the systems behind it.</p>
+          <a className="text-link" href="#skills">Tech stack <Arrow /></a>
+        </section>
 
-        <section className="work section-padding" id="projects" aria-labelledby="projects-title">
-          <div className="section-heading">
-            <h2 id="projects-title">Selected work<span>.</span></h2>
-            <p>Web applications and engineering projects.</p>
+        <section className="portfolio-section" id="experience" aria-labelledby="experience-title">
+          <div className="section-intro">
+            <SectionHeading id="experience-title">Experience</SectionHeading>
+          </div>
+          <div className="experience-card">
+            <div className="experience-head">
+              <div><h3>{experience.role}</h3><p>{experience.organization}</p></div>
+              <span className="type-label">{experience.period}</span>
+            </div>
+            <ul className="experience-list">
+              {experience.highlights.map((item) => (
+                <li key={item.title}><h4>{item.title}</h4><p>{item.description}</p></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="portfolio-section" id="projects" aria-labelledby="projects-title">
+          <div className="section-intro">
+            <SectionHeading id="projects-title">Selected work</SectionHeading>
+            <p>Web applications and hardware-connected projects.</p>
           </div>
           <div className="projects-grid">
             {projects.map((project) => (
@@ -66,7 +84,7 @@ export default function Home() {
                     src={project.image}
                     alt={`Screenshot of ${project.title}`}
                     fill
-                    sizes="(max-width: 720px) 92vw, (max-width: 1320px) 45vw, 620px"
+                    sizes="(max-width: 640px) 92vw, (max-width: 1500px) 48vw, 660px"
                   />
                 </div>
                 <div className="project-content">
@@ -90,34 +108,62 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="about" id="about" aria-labelledby="about-title">
-          <div className="about-image">
-            <Image src={portrait} alt="Kongphob Kongsan" fill sizes="(max-width: 640px) 92vw, 430px" />
+        <section className="portfolio-section" id="academy" aria-labelledby="academy-title">
+          <div className="section-intro">
+            <SectionHeading id="academy-title">Academy</SectionHeading>
           </div>
-          <div className="about-copy">
-            <h2 id="about-title">About me<span>.</span></h2>
-            <p>I’m Kongphob, an Information Technology student at King Mongkut’s University of Technology Thonburi (KMUTT) in Bangkok.</p>
-            <p>My projects cover frontend development, APIs, and deployment. I enjoy building the parts that connect an interface to the services and hardware behind it.</p>
+          <div className="academy-grid">
+            <article className="degree-card">
+              <span className="type-label">{academy.period}</span>
+              <div>
+                <p className="degree-school">KMUTT</p>
+                <h3>{academy.program}</h3>
+                <p>{academy.university}</p>
+              </div>
+            </article>
+            <div className="academy-projects">
+              {academy.projects.map((project) => (
+                <article key={project.title}>
+                  <p className="type-label">{project.kind}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="section-padding skills" id="skills" aria-labelledby="skills-title">
-          <div className="section-heading">
-            <h2 id="skills-title">Tech stack<span>.</span></h2>
+        <section className="portfolio-section" id="activity" aria-labelledby="activity-title">
+          <div className="section-intro">
+            <SectionHeading id="activity-title">Activity</SectionHeading>
+          </div>
+          {activityGroups.map((group) => (
+            <div className="activity-group" key={group.title}>
+              <h3>{group.title}</h3>
+              <div className={`album-grid${group.albums.length === 2 ? " album-grid-wide" : ""}`}>
+                {group.albums.map((album) => <ActivityAlbumCard key={album.title} album={album} wide={group.albums.length === 2} />)}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section className="portfolio-section" id="skills" aria-labelledby="skills-title">
+          <div className="section-intro">
+            <SectionHeading id="skills-title">Tech stack</SectionHeading>
           </div>
           <div className="skills-grid">
             {skills.map((group) => (
-              <div className="skill-group" key={group.title}>
+              <article className="skill-group" key={group.title}>
                 <h3>{group.title}</h3>
                 <ul className="tags">{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              </div>
+              </article>
             ))}
           </div>
         </section>
 
         <section className="contact" id="contact" aria-labelledby="contact-title">
           <div>
-            <h2 id="contact-title">Let’s talk<span>.</span></h2>
+            <SectionHeading id="contact-title">Let’s talk</SectionHeading>
             <p>Have a project or an opportunity in mind?</p>
           </div>
           <div className="contact-actions">
@@ -137,7 +183,7 @@ export default function Home() {
           <a href={contact.linkedin}>LinkedIn <Arrow diagonal /></a>
           <a href={contact.instagram}>Instagram <Arrow diagonal /></a>
         </div>
-        <a className="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
       </footer>
     </>
   );
