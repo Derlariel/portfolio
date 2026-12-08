@@ -1,17 +1,53 @@
+import type { StaticImageData } from "next/image";
 import dumbledoor from "@/assets/Projects/DUMBLE_DOOR.png";
 import modshop from "@/assets/Projects/MODSHOP.png";
 import petchaCamp from "@/assets/Projects/Petcha-camp.png";
 import solarFan from "@/assets/Projects/Solar-powered-fan.png";
+import sompong from "@/assets/Projects/sompong-battery.webp";
 
-export const projects = [
+type Project = {
+  slug: string;
+  title: string;
+  category: string;
+  description: string;
+  image?: StaticImageData;
+  imageAlt?: string;
+  technologies: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  note?: string;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "sit-aiops",
+    title: "SIT AiOps Preventive Incidents",
+    category: "Year 4 capstone",
+    description: "An AIOps dashboard for monitoring incidents, detecting anomalies in logs, and using AI to help investigate root causes.",
+    technologies: ["Kafka", "Drain3", "Isolation Forest", "Grafana"],
+    liveUrl: "https://bscit.sit.kmutt.ac.th/capstone26/cp26pt1/#/login",
+    liveLabel: "Open login page",
+    note: "Source code may be shared in the future.",
+  },
+  {
+    slug: "sompong-battery",
+    title: "Sompong Battery Website",
+    category: "Freelance client work",
+    description: "Built the website for a mobile car battery service using the layout and visual design approved by the client.",
+    image: sompong,
+    imageAlt: "A technician servicing a vehicle, from the Sompong Battery website",
+    technologies: ["Next.js", "React", "Firebase"],
+    liveUrl: "https://www.sompong-battery.com/",
+  },
   {
     slug: "modshop",
     title: "MODSHOP",
-    category: "E-commerce",
+    category: "Web Application Integrated Project",
     description: "A team-built mobile shop for browsing and filtering products. I worked across the Vue frontend, Spring Boot API, and Docker infrastructure.",
     image: modshop,
     technologies: ["Vue.js", "Spring Boot", "MySQL", "Docker", "Jira", "GitHub Actions"],
-    liveUrl: "http://intproj24.sit.kmutt.ac.th/kk1/",
+    githubUrl: "https://github.com/Derlariel/MODSHOP-Web-Application-integrated-project",
   },
   {
     slug: "petcha-camp",

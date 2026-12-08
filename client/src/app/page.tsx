@@ -58,16 +58,22 @@ export default function Home() {
           <div className="section-intro">
             <SectionHeading id="experience-title">Experience</SectionHeading>
           </div>
-          <div className="experience-card">
-            <div className="experience-head">
-              <div><h3>{experience.role}</h3><p>{experience.organization}</p></div>
-              <span className="type-label">{experience.period}</span>
-            </div>
-            <ul className="experience-list">
-              {experience.highlights.map((item) => (
-                <li key={item.title}><h4>{item.title}</h4><p>{item.description}</p></li>
-              ))}
-            </ul>
+          <div className="experience-cards">
+            {experience.map((item) => (
+              <article className="experience-card" key={item.role}>
+                <div className="experience-head">
+                  <div><h3>{item.role}</h3><p>{item.organization}</p></div>
+                  <span className="type-label">{item.period}</span>
+                </div>
+                {item.highlights && (
+                  <ul className="experience-list">
+                    {item.highlights.map((highlight) => (
+                      <li key={highlight.title}><h4>{highlight.title}</h4><p>{highlight.description}</p></li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            ))}
           </div>
         </section>
 
@@ -78,14 +84,25 @@ export default function Home() {
           </div>
           <div className="projects-grid">
             {projects.map((project) => (
-              <article className="project" key={project.slug}>
+              <article className="project" id={project.slug} key={project.slug}>
                 <div className={`project-image project-image--${project.slug}`}>
-                  <Image
-                    src={project.image}
-                    alt={`Screenshot of ${project.title}`}
-                    fill
-                    sizes="(max-width: 640px) 92vw, (max-width: 1500px) 48vw, 660px"
-                  />
+                  {project.slug === "sit-aiops" && project.liveUrl && (
+                    <a className="project-cover-link" href={project.liveUrl} aria-label={`Open ${project.title} project site`}>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt ?? `Screenshot of ${project.title}`}
+                      fill
+                      sizes="(max-width: 640px) 92vw, (max-width: 1500px) 48vw, 660px"
+                    />
+                  ) : (
+                    <div className="aiops-cover" aria-hidden="true">
+                      <span>SIT</span><strong>AiOps<span>.</span></strong>
+                    </div>
+                  )}
                 </div>
                 <div className="project-content">
                   <p className="type-label project-category">{project.category}</p>
@@ -96,12 +113,13 @@ export default function Home() {
                   </ul>
                   <div className="project-links">
                     {project.liveUrl && (
-                      <a className="text-link" href={project.liveUrl} aria-label={`Live site for ${project.title}`}>Live site <Arrow diagonal /></a>
+                      <a className="text-link" href={project.liveUrl} aria-label={`${project.liveLabel ?? "Live site"} for ${project.title}`}>{project.liveLabel ?? "Live site"} <Arrow diagonal /></a>
                     )}
                     {project.githubUrl && (
                       <a className="text-link" href={project.githubUrl} aria-label={`Source code for ${project.title}`}>Source code <Arrow diagonal /></a>
                     )}
                   </div>
+                  {project.note && <p className="project-note">{project.note}</p>}
                 </div>
               </article>
             ))}
@@ -127,6 +145,7 @@ export default function Home() {
                   <p className="type-label">{project.kind}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
+                  {project.workHref && <a className="text-link" href={project.workHref}>View capstone <Arrow diagonal /></a>}
                 </article>
               ))}
             </div>
